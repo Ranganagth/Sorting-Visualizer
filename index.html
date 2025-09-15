@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Visualizer</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="header-container">
+        <h1>Sorting Visualizer</h1>
+    </div>
+
+    <div class="controls-container">
+        <div class="controls">
+            <button onclick="generateArray()">Generate Random Array</button>
+            <button onclick="reset()">Reset</button>
+            <button onclick="startSorting('bubbleSort')">Bubble Sort</button>
+            <button onclick="startSorting('selectionSort')">Selection Sort</button>
+            <button onclick="startSorting('insertionSort')">Insertion Sort</button>
+            <button onclick="startSorting('quickSort')">Quick Sort</button>
+            <button onclick="startSorting('mergeSort')">Merge Sort</button>
+            <button onclick="startSorting('heapSort')">Heap Sort</button>
+        </div>
+
+        <div class="sliders">
+            <label>Speed: <input id="speed" type="range" min="10" max="200" value="50" onchange="updateSpeed()"></label>
+            <label>Size: <input id="size" type="range" min="10" max="100" value="50" onchange="updateArraySize()"></label>
+        </div>
+
+        <div class="custom-array-input">
+            <label>Custom Array: <input id="custom-array" type="text" placeholder="e.g., 5,3,8,4,2,1"></label>
+            <button onclick="loadCustomArray()">Load</button>
+        </div>
+    </div>
+
+    <div class="info-container">
+        <div id="algorithm-display" class="info-box"></div>
+        <div id="complexity-display" class="info-box"></div>
+        <div id="status-display" class="info-box"></div>
+        <div id="metrics-display" class="info-box"></div>
+    </div>
+
+    <div id="array-container"></div>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
