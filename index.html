@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sorting Visualizer</title>
+    <link rel="icon" href="https://img.icons8.com/nolan/64/sort-down--v1.png" alt="sort-down--v1">
     <link rel="stylesheet" href="./style.css">
 </head>
+
 <body>
     <div class="header-container">
         <h1>Sorting Visualizer</h1>
@@ -25,7 +28,8 @@
 
         <div class="sliders">
             <label>Speed: <input id="speed" type="range" min="10" max="200" value="50" onchange="updateSpeed()"></label>
-            <label>Size: <input id="size" type="range" min="10" max="100" value="50" onchange="updateArraySize()"></label>
+            <label>Size: <input id="size" type="range" min="10" max="100" value="50"
+                    onchange="updateArraySize()"></label>
         </div>
 
         <div class="custom-array-input">
@@ -42,7 +46,8 @@
     </div>
 
     <div id="array-container"></div>
-    
+
     <script src="./script.js"></script>
 </body>
+
 </html>
