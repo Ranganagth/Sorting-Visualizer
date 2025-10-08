@@ -39,15 +39,19 @@ h1 {
     margin-bottom: 15px;
     font-size: 2.5rem;
     margin-top: 0;
-    display: inline-block; /* Keeps border-bottom snug */
+    display: inline-block;
+    /* Keeps border-bottom snug */
 }
 
 .learn-link {
     /* CHANGED FROM display: inline-block; to display: block; */
     display: block;
-    margin: 15px auto 0 auto; /* Added margin-top for spacing and auto margins to keep it centered */
-    max-width: 250px; /* Optional: Constrain width so the block element doesn't stretch across the entire page */
-    background-color: var(--success-color); /* Green button color */
+    margin: 15px auto 0 auto;
+    /* Added margin-top for spacing and auto margins to keep it centered */
+    max-width: 250px;
+    /* Optional: Constrain width so the block element doesn't stretch across the entire page */
+    background-color: var(--success-color);
+    /* Green button color */
     color: white;
     padding: 10px 20px;
     border-radius: 8px;
@@ -73,7 +77,8 @@ h1 {
 }
 
 h2 {
-    color: #0056b3; /* Darker blue for section titles */
+    color: #0056b3;
+    /* Darker blue for section titles */
     border-left: 5px solid var(--primary-color);
     padding-left: 15px;
     margin-top: 0;
@@ -120,14 +125,17 @@ li {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 20px;
-    padding: 30px; /* Padding for the grid container itself */
-    background-color: var(--background-light); /* Lighter background to contrast with cards */
+    padding: 30px;
+    /* Padding for the grid container itself */
+    background-color: var(--background-light);
+    /* Lighter background to contrast with cards */
     border-radius: 10px;
     box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.03);
 }
 
 #algorithm-definitions h2 {
-    grid-column: 1 / -1; /* Make the h2 span all columns */
+    grid-column: 1 / -1;
+    /* Make the h2 span all columns */
     text-align: center;
     border-left: none;
     padding-left: 0;
@@ -150,7 +158,8 @@ li {
 }
 
 .algorithm-card h3 {
-    color: #dc3545; /* Red color for algorithm names */
+    color: #dc3545;
+    /* Red color for algorithm names */
     font-size: 1.4rem;
     margin-top: 0;
     margin-bottom: 15px;
@@ -177,7 +186,8 @@ li {
         padding: 0 15px;
     }
 
-    .education-section section, .algorithm-card {
+    .education-section section,
+    .algorithm-card {
         padding: 20px;
     }
 }
