@@ -7,6 +7,8 @@ let isSorting = false;
 let stopSorting = false;
 let comparisons = 0;
 let swaps = 0;
+let timerInterval;
+let startTime;    
 
 // Function to generate a new array with a default blue color
 function generateArray() {
@@ -425,6 +427,129 @@ async function heapify(n, i) {
         await heapify(n, largest);
     }
 }
+
+const AUXILIARY_SPACE_USAGE = {
+    bubbleSort: "O(1) (In-place)",
+    selectionSort: "O(1) (In-place)",
+    insertionSort: "O(1) (In-place)",
+    quickSort: "O(log n) (Stack Space)",
+    mergeSort: "O(n) (Temporary Array)",
+    heapSort: "O(1) (In-place)",
+};
+
+// Function to display final time and space metrics
+function updateFinalMetrics(timeMs, algorithm) {
+    const space = AUXILIARY_SPACE_USAGE[algorithm];
+    document.getElementById('final-metrics-display').innerHTML = 
+        `<strong>Final Time:</strong> ${timeMs.toFixed(2)} ms<br>
+         <strong>Auxiliary Space:</strong> ${space}`;
+}
+
+// Function to clear the final metrics display when starting a new sort
+function clearFinalMetrics() {
+    document.getElementById('final-metrics-display').innerHTML = '';
+}
+
+
+// --- Main function to start sorting (UPDATED) ---
+async function startSorting(algorithm) {
+    if (isSorting) {
+        return;
+    }
+    isSorting = true;
+    stopSorting = false;
+    comparisons = 0;
+    swaps = 0;
+    clearFinalMetrics(); // Clear previous results and stop any old timers
+    
+    document.getElementById('algorithm-display').textContent = `Current Algorithm: ${algorithm}`;
+    updateComplexity(algorithm);
+    
+    // START LIVE TIMER HERE
+    startLiveTimer();
+
+    // ... (The rest of the switch statement remains the same, executing the sort)
+    switch (algorithm) {
+        case 'bubbleSort':
+            await bubbleSort();
+            break;
+        case 'selectionSort':
+            await selectionSort();
+            break;
+        case 'insertionSort':
+            await insertionSort();
+            break;
+        case 'quickSort':
+            await quickSort(0, array.length - 1);
+            break;
+        case 'mergeSort':
+            await mergeSort(0, array.length - 1);
+            break;
+        case 'heapSort':
+            await heapSort();
+            break;
+        default:
+            console.error('Unknown sorting algorithm');
+            isSorting = false;
+            return;
+    }
+    
+    // Stop Timer
+   // Stop Timer and get the final elapsed time
+    const elapsedTime = stopLiveTimer(algorithm); 
+    
+    isSorting = false;
+    if (!stopSorting) {
+        updateStatus(`${algorithm} completed.`);
+        
+        const bars = document.getElementsByClassName('array-bar');
+        for (let i = 0; i < bars.length; i++) {
+            bars[i].style.backgroundColor = 'green';
+        }
+    } else {
+        updateStatus("Sorting stopped.");
+    }
+}
+
+function updateLiveTime() {
+    if (startTime) {
+        const currentTime = performance.now();
+        const elapsedTime = currentTime - startTime;
+        document.getElementById('final-metrics-display').innerHTML = 
+            `<strong>Live Time:</strong> ${elapsedTime.toFixed(2)} ms<br>
+             <strong>Auxiliary Space:</strong> Calculating...`;
+    }
+}
+
+// Function to start the live timer
+function startLiveTimer() {
+    startTime = performance.now();
+    // Update the time every 10 milliseconds (fast and independent update for smoothness)
+    timerInterval = setInterval(updateLiveTime, 10); 
+}
+
+// Function to stop the live timer and display final space/time
+function stopLiveTimer(algorithm) {
+    clearInterval(timerInterval); // Stop the interval timer
+    const endTime = performance.now();
+    const elapsedTime = endTime - startTime;
+    
+    // Display the final, accurate metrics
+    const space = AUXILIARY_SPACE_USAGE[algorithm];
+    document.getElementById('final-metrics-display').innerHTML = 
+        `<strong>Final Time:</strong> ${elapsedTime.toFixed(2)} ms<br>
+         <strong>Auxiliary Space:</strong> ${space}`;
+    
+    return elapsedTime;
+}
+
+// Function to clear the final metrics display when starting a new sort
+function clearFinalMetrics() {
+    document.getElementById('final-metrics-display').innerHTML = '';
+    // Also clear the interval in case it was running from a previous stop/reset attempt
+    clearInterval(timerInterval); 
+}
+
 
 // Initialize the application on page load
 window.onload = function() {

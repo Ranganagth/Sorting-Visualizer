@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn About Sorting</title>
+    <link rel="stylesheet" href="learn.css">
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1>Learn About Sorting Algorithms</h1>
+        <a href="index.html" class="learn-link">🚀 Go to Visualizer</a>
+    </div>
+    
+    <div class="education-section">
+        <section>
+            <h2>What is Sorting?</h2>
+            <p>Sorting is the process of arranging a list of items (like numbers or words) into a specific order, such as ascending (smallest to largest) or descending (largest to smallest). It is a fundamental operation in computer science, used for efficient searching, merging, and data analysis.</p>
+        </section>
+
+        <section id="complexity-explanation">
+            <h2>Time and Space Complexity</h2>
+            <p>Complexity measures how the performance of an algorithm scales with the size of its input \(N\). This is usually expressed using <strong>Big O notation</strong> (\(O\)).</p>
+            
+            <h3>Time Complexity</h3>
+            <p>Measures the <strong>number of operations</strong> an algorithm performs relative to \(N\). It helps estimate how much <strong>time</strong> an algorithm will take as the input grows. For example:</p>
+            <ul>
+                <li><strong>\(O(N^2)\):</strong> Quadratic growth (slow for large \(N\)). Used by Bubble Sort.</li>
+                <li><strong>\(O(N \log N)\):</strong> Log-linear growth (efficient for large \(N\)). Used by Merge Sort and Quick Sort (average case).</li>
+            </ul>
+
+            <h3>Auxiliary Space Complexity</h3>
+            <p>Measures the <strong>amount of extra memory</strong> (beyond the input array itself) an algorithm needs to execute. This is critical for systems with limited memory.</p>
+            <ul>
+                <li><strong>\(O(1)\) (In-place):</strong> Constant space. The memory required is fixed, regardless of array size. (e.g., Bubble Sort).</li>
+                <li><strong>\(O(N)\) (Not In-place):</strong> Linear space. Memory usage grows directly with the size of the array (e.g., Merge Sort requires a full auxiliary copy).</li>
+            </ul>
+            <p class="auxiliary-note"><strong>Note on Auxiliary Space Display:</strong> The value shown (e.g., \(O(1)\)) is the <strong>theoretical worst-case complexity</strong>, not a live memory measurement. We display this theoretical value because calculating accurate, real-time memory usage in a browser is impractical; the Big O notation is the standard, educational way to measure an algorithm's space efficiency.</p>
+        </section>
+
+        <section id="algorithm-definitions">
+            <h2>Sorting Algorithm Definitions & How They Work</h2>
+            
+            <div class="algorithm-card">
+                <h3>1. Bubble Sort</h3>
+                <p><strong>How it Works:</strong> Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. The pass-through process is repeated until no swaps are needed, meaning the list is sorted.</p>
+                <p><strong>Key Feature:</strong> Largest elements "bubble up" to their correct position at the end of each pass.</p>
+            </div>
+            
+            <div class="algorithm-card">
+                <h3>2. Selection Sort</h3>
+                <p><strong>How it Works:</strong> Divides the array into a sorted part (on the left) and an unsorted part (on the right). It repeatedly finds the smallest element from the unsorted section and places it at the end of the sorted section.</p>
+                <p><strong>Key Feature:</strong> Performs a minimum number of swaps compared to other \(O(N^2)\) sorts.</p>
+            </div>
+            
+            <div class="algorithm-card">
+                <h3>3. Insertion Sort</h3>
+                <p><strong>How it Works:</strong> Builds the final sorted array one item at a time. It iterates, taking one element and inserting it into its correct position within the already sorted portion of the array.</p>
+                <p><strong>Key Feature:</strong> Very efficient for small or nearly sorted arrays.</p>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>4. Quick Sort</h3>
+                <p><strong>How it Works:</strong> A Divide and Conquer algorithm. It selects a 'pivot' element and partitions the other elements into two sub-arrays, according to whether they are less than or greater than the pivot. The sub-arrays are then recursively sorted.</p>
+                <p><strong>Key Feature:</strong> Generally the fastest practical sort, but its worst-case is \(O(N^2)\).</p>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>5. Merge Sort</h3>
+                <p><strong>How it Works:</strong> A Divide and Conquer algorithm. It continuously splits the array into halves until it has many sub-arrays of size 1 (which are sorted by definition). It then repeatedly merges the sub-arrays to produce new sorted sub-arrays until the whole array is sorted.</p>
+                <p><strong>Key Feature:</strong> Guaranteed \(O(N \log N)\) time complexity and is a stable sort.</p>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>6. Heap Sort</h3>
+                <p><strong>How it Works:</strong> Uses the Binary Heap data structure. It first converts the array into a Max Heap (where the largest element is the root). It then repeatedly extracts the maximum element from the heap and places it at the end of the array, then re-heapifies the remaining elements.</p>
+                <p><strong>Key Feature:</strong> An in-place sort with guaranteed \(O(N \log N)\) time complexity.</p>
+            </div>
+        </section>
+    </div>
+
+</body>
+</html>
